@@ -1,0 +1,132 @@
+<section class="bg-main-light shadow p-2 my-2 rounded-4">
+  <h1 class="h2 text-main">Register Now:</h1>
+
+  @if (successMessage) {
+    <div class="alert alert-success py-2" role="alert">{{ successMessage }}</div>
+  }
+  @if (errorMessage) {
+    <div class="alert alert-danger py-2" role="alert">{{ errorMessage }}</div>
+  }
+
+  <form [formGroup]="registerForm" (ngSubmit)="registerSubmit()" novalidate>
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input
+        id="name"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [ngClass]="{
+          'is-invalid': registerForm.controls['name'].touched && registerForm.controls['name'].invalid,
+          'is-valid': registerForm.controls['name'].touched && registerForm.controls['name'].valid
+        }"
+      />
+      @if (registerForm.controls['name'].touched && registerForm.controls['name'].invalid) {
+        <div class="text-danger small mt-1">
+          @if (registerForm.controls['name'].errors?.['required']) {
+            Name is required.
+          } @else if (registerForm.controls['name'].errors?.['minlength']) {
+            Name must be at least 3 characters.
+          } @else if (registerForm.controls['name'].errors?.['maxlength']) {
+            Name must be at most 30 characters.
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        id="email"
+        type="email"
+        class="form-control"
+        formControlName="email"
+        [class.is-invalid]="registerForm.controls['email'].touched && registerForm.controls['email'].invalid"
+      />
+      @if (registerForm.controls['email'].touched && registerForm.controls['email'].invalid) {
+        <div class="text-danger small mt-1">
+          @if (registerForm.controls['email'].errors?.['required']) {
+            Email is required.
+          } @else if (registerForm.controls['email'].errors?.['email']) {
+            Please enter a valid email address.
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        id="password"
+        type="password"
+        class="form-control"
+        formControlName="password"
+        [class.is-invalid]="registerForm.controls['password'].touched && registerForm.controls['password'].invalid"
+      />
+      @if (registerForm.controls['password'].touched && registerForm.controls['password'].invalid) {
+        <div class="text-danger small mt-1">
+          @if (registerForm.controls['password'].errors?.['required']) {
+            Password is required.
+          } @else if (registerForm.controls['password'].errors?.['minlength']) {
+            Password must be at least 8 characters.
+          } @else if (registerForm.controls['password'].errors?.['pattern']) {
+            Password must contain an uppercase letter, a lowercase letter, and a number.
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="rePassword" class="form-label">Re-Password</label>
+      <input
+        id="rePassword"
+        type="password"
+        class="form-control"
+        formControlName="rePassword"
+        [class.is-invalid]="
+          registerForm.controls['rePassword'].touched &&
+          (registerForm.controls['rePassword'].invalid || registerForm.errors?.['passwordMismatch'])
+        "
+      />
+      @if (registerForm.controls['rePassword'].touched) {
+        @if (registerForm.controls['rePassword'].errors?.['required']) {
+          <div class="text-danger small mt-1">Please confirm your password.</div>
+        } @else if (registerForm.errors?.['passwordMismatch']) {
+          <div class="text-danger small mt-1">Passwords do not match.</div>
+        }
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="phone" class="form-label">Phone</label>
+      <input
+        id="phone"
+        type="tel"
+        class="form-control"
+        formControlName="phone"
+        [class.is-invalid]="registerForm.controls['phone'].touched && registerForm.controls['phone'].invalid"
+      />
+      @if (registerForm.controls['phone'].touched && registerForm.controls['phone'].invalid) {
+        <div class="text-danger small mt-1">
+          @if (registerForm.controls['phone'].errors?.['required']) {
+            Phone is required.
+          } @else if (registerForm.controls['phone'].errors?.['pattern']) {
+            Please enter a valid Egyptian phone number (e.g. 01012345678).
+          }
+        </div>
+      }
+    </div>
+
+    <button
+      [disabled]="registerForm.invalid || isLoading"
+      type="submit"
+      class="btn-main ms-auto d-block"
+    >
+      @if (isLoading) {
+        <i class="fa-solid fa-spinner fa-spin me-1"></i> Registering...
+      } @else {
+        Register
+      }
+    </button>
+  </form>
+</section>
