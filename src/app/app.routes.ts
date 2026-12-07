@@ -9,11 +9,13 @@ import { Categories } from './components/components/categories/categories';
 import { Brands } from './components/components/brands/brands';
 import { Cart } from './components/components/cart/cart';
 import { Notfound } from './components/components/notfound/notfound';
+import { authGuard } from './core/guards/auth-guard';
+import { logedGuard } from './core/guards/loged-guard';
 
 export const routes: Routes = [
   {
     path: '',
-    component: AuthLayout,
+    component: AuthLayout,canActivate: [logedGuard],
     children: [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
       { path: 'login', component: Login },
@@ -22,7 +24,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    component: BlankLayout,
+    component: BlankLayout, canActivate: [authGuard],
     children: [
       { path: 'home', component: Home },
       { path: 'products', component: Product },
