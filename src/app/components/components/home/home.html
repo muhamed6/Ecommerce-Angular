@@ -1,1 +1,27 @@
-<p>home works!</p>
+<section>
+  <h2>Popular Products</h2>
+
+  <div class="row g-3">
+    @for (product of productList; track product._id) {
+      <div class="col-md-2">
+        <div class="border">
+          <img
+            [src]="product.imageCover"
+            [alt]="product.title"
+            class="img-fluid"
+          />
+          <h3>{{ product.category?.name }}</h3>
+          <h4>{{ product.title }}</h4>
+
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="price">{{ product.price }} EGP</span>
+            <div>
+              <span><i class="fas fa-star rating-color"></i></span>
+              <span class="text-muted">{{ product.ratingsAverage }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

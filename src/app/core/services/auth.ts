@@ -3,6 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
 import { jwtDecode } from 'jwt-decode';
+import { Router } from '@angular/router';
 
 export interface AuthResponse {
   message?: string;
@@ -12,6 +13,7 @@ export interface AuthResponse {
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private readonly _HttpClient = inject(HttpClient);
+    private readonly _Router = inject(Router);
 
   userData: any = null;
 
@@ -35,5 +37,11 @@ export class Auth {
 
      this.userData = jwtDecode(localStorage.getItem('userToken') ?? '');
     }
+  }
+
+  logout(): void {
+    localStorage.removeItem('userToken');
+    this.userData = null;
+    this._Router.navigate(['/login']);
   }
 }

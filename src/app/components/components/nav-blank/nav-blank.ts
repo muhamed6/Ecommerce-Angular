@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { Auth } from '../../../core/services/auth';
 
 @Component({
   imports: [RouterLink, RouterLinkActive],
@@ -8,10 +9,10 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
   templateUrl: './nav-blank.html',
 })
 export class NavBlank {
-  private readonly router = inject(Router);
+  private readonly _Router = inject(Router);
+    private readonly _AuthService = inject(Auth);
 
   signOut(): void {
-    localStorage.clear();
-    this.router.navigate(['/login']);
+    this._AuthService.logout();
   }
 }
