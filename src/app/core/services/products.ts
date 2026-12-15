@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Service, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../environments/environment';
-import { IProductsResponse } from '../interfaces/iproduct';
+import { IProduct, IProductsResponse } from '../interfaces/iproduct';
 
 @Service()
 export class Products {
@@ -13,4 +13,11 @@ export class Products {
       `${environment.baseUrl}/products`,
     );
   }
+
+  getSpecificProduct(id: string): Observable<{ data: IProduct }> {
+    return this._HttpClient.get<{ data: IProduct }>(
+      `${environment.baseUrl}/products/${id}`,
+    );
+  }
+
 }

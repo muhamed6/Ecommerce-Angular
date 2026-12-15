@@ -12,6 +12,7 @@ import {
 import { Auth } from '../../../core/services/auth';
 import { NgClass } from '@angular/common';
 import { Router } from '@angular/router';
+import { Subscription } from 'rxjs/internal/Subscription';
 
 function passwordMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -31,6 +32,7 @@ function passwordMatchValidator(control: AbstractControl): ValidationErrors | nu
   templateUrl: './register.html',
 })
 export class Register {
+
   private readonly _AuthService = inject(Auth);
     private readonly _FormBuilder = inject(FormBuilder);
 
@@ -59,28 +61,8 @@ msgSuccess: boolean = false;
       ]],
   }, { validators: passwordMatchValidator });
 
-  // registerForm: FormGroup = new FormGroup(
-  //   {
-  //     name: new FormControl(null, [
-  //       Validators.required,
-  //       Validators.minLength(3),
-  //       Validators.maxLength(30),
-  //     ]),
-  //     email: new FormControl(null, [Validators.required, Validators.email]),
-  //     password: new FormControl(null, [
-  //       Validators.required,
-  //       Validators.minLength(8),
-  //       Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/),
-  //     ]),
-  //     rePassword: new FormControl(null, [Validators.required]),
-  //     phone: new FormControl(null, [
-  //       Validators.required,
-  //       Validators.pattern(/^01[0125][0-9]{8}$/),
-  //     ]),
-  //   },
-  //   { validators: passwordMatchValidator },
-  // );
 
+  registerSub!: Subscription;
   registerSubmit(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
@@ -91,7 +73,7 @@ msgSuccess: boolean = false;
     this.successMessage = '';
     this.errorMessage = '';
 
-    this._AuthService.setRegisterForm(this.registerForm.value).subscribe({
+    this.registerSub= this._AuthService.setRegisterForm(this.registerForm.value).subscribe({
       next: (response) => {
         this.isLoading = false;
         this.successMessage = response.message || 'Registration successful!';
@@ -110,5 +92,9 @@ msgSuccess: boolean = false;
           error.error?.message || 'Registration failed. Please try again.';
       },
     });
+  }
+
+  ngonDestroy(): void {
+    this.registerSub?.unsubscribe();
   }
 }

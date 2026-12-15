@@ -1,0 +1,29 @@
+.product img {
+  height: 200px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.product .cursor-pointer {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.product h3,
+.product h4 {
+  padding-inline: 0.5rem;
+}
+
+.product h3 {
+  font-size: 0.8rem;
+}
+
+.product h4 {
+  font-size: 0.9rem;
+  min-height: 2.4rem;
+}
+
+.product .d-flex {
+  padding: 0 0.5rem 0.5rem;
+}
