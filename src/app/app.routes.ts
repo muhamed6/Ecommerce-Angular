@@ -11,6 +11,7 @@ import { Cart } from './components/components/cart/cart';
 import { Notfound } from './components/components/notfound/notfound';
 import { authGuard } from './core/guards/auth-guard';
 import { logedGuard } from './core/guards/loged-guard';
+import { Details } from './components/details/details';
 
 export const routes: Routes = [
   {
@@ -31,6 +32,7 @@ export const routes: Routes = [
       { path: 'categories', component: Categories },
       { path: 'brands', component: Brands },
       { path: 'cart', component: Cart },
+      { path: 'details/:id', component: Details },
     ],
   },
   { path: '**', component: Notfound },

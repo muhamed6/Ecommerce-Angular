@@ -1,25 +1,102 @@
+ <section>  
+    <div class="row">
+        <div class="col-md-10">
+            <div>
+                  <owl-carousel-o [options]="customOptionsMain">
+                <ng-template carouselSlide>
+               <img src="assets/images/slider-image-1.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+
+                        <ng-template carouselSlide>
+               <img src="assets/images/slider-image-2.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+
+                        <ng-template carouselSlide>
+               <img src="assets/images/slider-image-3.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+
+                        <ng-template carouselSlide>
+               <img src="assets/images/slider-2.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+
+                        <ng-template carouselSlide>
+               <img src="assets/images/banner-4.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+
+                        <ng-template carouselSlide>
+               <img src="assets/images/blog-img-1.jpeg" height="300px" class="w-100" alt="">
+
+                </ng-template>  
+               
+            </owl-carousel-o>
+                  </div>
+        </div>
+
+        <div class="col-md-2">
+
+            <div>
+                <img src="assets/images/grocery-banner.png" height="150px" class="w-100" alt="">
+               <img src="assets/images/grocery-banner-2.jpeg" height="150px" class="w-100" alt="">
+    
+            </div>
+        </div>
+
+    </div>
+ </section>
+
+
+<!-- categories -->
+<section class="my-2">
+    <h2> Popular Categories</h2>
+    <owl-carousel-o [options]="customOptionsCat">
+
+    @for (cat of categoryList(); track cat._id) {
+      <ng-template carouselSlide >
+        <div>
+        <img [src]="cat.image" height="200" [alt]="cat.name">
+        <h3 class ="h6 text-main">{{ cat.name }}</h3>
+        </div>
+      </ng-template>
+    }
+
+  </owl-carousel-o>
+</section>
+
+<!-- products -->
 <section>
   <h2>Popular Products</h2>
 
   <div class="row g-3">
-    @for (product of productList; track product._id) {
+    @for (product of productList(); track product._id) {
       <div class="col-md-2">
-        <div class="border">
-          <img
-            [src]="product.imageCover"
-            [alt]="product.title"
-            class="img-fluid"
-          />
-          <h3>{{ product.category?.name }}</h3>
-          <h4>{{ product.title }}</h4>
+        <div class="product h-100 d-flex flex-column">
+          <div class="cursor-pointer" [routerLink]="['/details', product._id]">
+            <img
+              [src]="product.imageCover"
+              [alt]="product.title"
+              class="w-100"
+            />
+            <h3 class="h6 text-main">{{ product.category?.name }}</h3>
+            <h4 class="fs-6">{{ product.title }}</h4>
 
-          <div class="d-flex justify-content-between align-items-center">
-            <span class="price">{{ product.price }} EGP</span>
-            <div>
-              <span><i class="fas fa-star rating-color"></i></span>
-              <span class="text-muted">{{ product.ratingsAverage }}</span>
+            <div class="d-flex justify-content-between align-items-center">
+              <span class="price">{{ product.price }} EGP</span>
+              <div>
+                @for (star of [1, 2, 3, 4, 5].slice(0, product.ratingsAverage); track $index) {
+                  <span><i class="fas fa-star rating-color"></i></span>
+                }
+
+                <span class="text-muted">{{ product.ratingsAverage }}</span>
+              </div>
             </div>
           </div>
+
+          <button class="btn-main w-100 mt-auto">Add to Cart</button>
         </div>
       </div>
     }

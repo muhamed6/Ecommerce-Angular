@@ -1,0 +1,60 @@
+@if (detailsProduct(); as product) {
+  <section class="details">
+    <h1 class="details-heading">Details Product</h1>
+
+    <div class="details-grid">
+      <div class="details-media">
+        <img [src]="product.imageCover" [alt]="product.title" />
+      </div>
+
+      <div class="details-info">
+        <span class="details-badge">{{ product.category?.name }}</span>
+
+        <h2 class="details-title">{{ product.title }}</h2>
+
+        <div class="details-meta">
+          <div class="details-stars">
+            @for (star of [1, 2, 3, 4, 5]; track star) {
+              @if (star <= product.ratingsAverage) {
+                <i class="fas fa-star"></i>
+              } @else if (star - 0.5 <= product.ratingsAverage) {
+                <i class="fas fa-star-half-stroke"></i>
+              } @else {
+                <i class="far fa-star"></i>
+              }
+            }
+          </div>
+
+          <span class="details-rating-value">
+            {{ product.ratingsAverage }} ({{ product.ratingsQuantity }} ratings)
+          </span>
+        </div>
+
+        <p class="details-description">{{ product.description }}</p>
+
+        <div class="details-price-row">
+          <span class="details-price">{{ product.price }} <small>EGP</small></span>
+
+          <span class="details-stock">
+            <i class="fas fa-box"></i> {{ product.quantity }} in stock
+          </span>
+        </div>
+
+        <button type="button" class="details-cart" (click)="addToCart(product)">
+          <i class="fas fa-cart-shopping"></i>
+          Add To Cart
+        </button>
+      </div>
+    </div>
+  </section>
+} @else if (detailsError()) {
+  <div class="details-state">
+    <i class="fas fa-triangle-exclamation"></i>
+    <span>Couldn't load this product. Please try again.</span>
+  </div>
+} @else {
+  <div class="details-state">
+    <i class="fas fa-spinner fa-spin"></i>
+    <span>Loading product details...</span>
+  </div>
+}
