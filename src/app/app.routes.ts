@@ -12,6 +12,7 @@ import { Notfound } from './components/components/notfound/notfound';
 import { authGuard } from './core/guards/auth-guard';
 import { logedGuard } from './core/guards/loged-guard';
 import { Details } from './components/details/details';
+import { Forgetpassword } from './components/forgetpassword/forgetpassword';
 
 export const routes: Routes = [
   {
@@ -21,6 +22,7 @@ export const routes: Routes = [
       { path: '', redirectTo: 'login', pathMatch: 'full' },
       { path: 'login', component: Login },
       { path: 'register', component: Register },
+      { path: 'forget', component: Forgetpassword },
     ],
   },
   {
