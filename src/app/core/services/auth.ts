@@ -13,10 +13,9 @@ export interface AuthResponse {
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private readonly _HttpClient = inject(HttpClient);
-    private readonly _Router = inject(Router);
+  private readonly _Router = inject(Router);
 
   userData: any = null;
-
 
   setRegisterForm(data: object): Observable<AuthResponse> {
     return this._HttpClient.post<AuthResponse>(
@@ -32,10 +31,30 @@ export class Auth {
     );
   }
 
-  saveUserData(): void {
-    if (localStorage.getItem('userToken')!= null) {
+  setEmailVerify(data: object): Observable<AuthResponse> {
+    return this._HttpClient.post<AuthResponse>(
+      `${environment.baseUrl}/auth/forgotPasswords`,
+      data,
+    );
+  }
 
-     this.userData = jwtDecode(localStorage.getItem('userToken') ?? '');
+  setCodeVerify(data: object): Observable<AuthResponse> {
+    return this._HttpClient.post<AuthResponse>(
+      `${environment.baseUrl}/auth/verifyResetCode`,
+      data,
+    );
+  }
+
+  setResetPass(data: object): Observable<AuthResponse> {
+    return this._HttpClient.put<AuthResponse>(
+      `${environment.baseUrl}/auth/resetPassword`,
+      data,
+    );
+  }
+
+  saveUserData(): void {
+    if (localStorage.getItem('userToken') != null) {
+      this.userData = jwtDecode(localStorage.getItem('userToken') ?? '');
     }
   }
 
